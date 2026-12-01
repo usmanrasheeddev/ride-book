@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <section class="showcase">
+            <p class="eyebrow">YOUR JOURNEY, YOUR CHOICE</p>
+            <h1>Every ride starts here.</h1>
+            <p>Book a ride, send a parcel, or join RideGo as a local rider.</p>
+            <div class="features">
+                <div><b>Passenger</b><br>Plan your trip and choose a fare.</div>
+                <div><b>Rider</b><br>Register your vehicle and get verified.</div>
+                <div><b>Separate spaces</b><br>Each role has its own page.</div>
+            </div>
+        </section>
+
+        <main class="form-layout">
+            <section class="card">
+                <h2>Welcome back</h2>
+                <p class="muted">Choose your account type, then enter your details.</p>
+
+                <label for="role">I am a</label>
+                <select id="role">
+                    <option value="passenger">Passenger</option>
+                    <option value="rider">Rider</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <label for="phone">Phone number</label>
+                <input id="phone" type="text" autocomplete="username" placeholder="Enter your phone">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+
+                <button class="primary-button" type="button" onclick="login()">Log in</button>
+                <p class="form-footer">New to RideGo? <a href="register.html">Create an account</a></p>
+                <p class="muted">Admin login: phone <b>admin</b>, password <b>admin123</b>.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        updateNavbar();
+
+        function login() {
+            var role = document.getElementById('role').value;
+            var phone = document.getElementById('phone').value.trim();
+            var password = document.getElementById('password').value;
+            var users = getUsers();
+            var matchingUser = null;
+
+            if (phone == '' || password == '') {
+                showMessage('Enter your phone number and password.');
+                return;
+            }
+
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].phone == phone && users[i].password == password && users[i].role == role) {
+                    matchingUser = users[i];
+                    break;
+                }
+            }
+
+            if (matchingUser == null) {
+                showMessage('Phone, password, or account type is incorrect.');
+            } else if (matchingUser.status == 'pending') {
+                showMessage('Your rider account is waiting for admin approval.');
+            } else if (matchingUser.status != 'active') {
+                showMessage('This account is not active. Please contact the admin.');
+            } else {
+                localStorage.setItem('rideGoCurrentPhone', matchingUser.phone);
+                window.location.href = role + '.html';
+            }
+        }
+    </script>
+</body>
+</html>

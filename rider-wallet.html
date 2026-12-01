@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Rider Wallet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">RIDER SPACE</p>
+                <h1>Wallet &amp; top-up</h1>
+                <p>Choose a payment option and review wallet activity.</p>
+            </section>
+
+            <section class="card wallet-card">
+                <div class="wallet-heading">
+                    <div>
+                        <p class="eyebrow">CURRENT BALANCE</p>
+                        <h2>Rider wallet</h2>
+                    </div>
+                    <p class="wallet-amount">Rs <span id="walletBalance">2,500</span></p>
+                </div>
+
+                <h2>Payment options</h2>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="JazzCash" checked>
+                        <span class="payment-icon jazzcash">J</span>
+                        <span class="payment-details"><b>JazzCash</b><small>Mobile wallet ···· 4521</small></span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Easypaisa">
+                        <span class="payment-icon easypaisa">E</span>
+                        <span class="payment-details"><b>Easypaisa</b><small>Mobile wallet ···· 8093</small></span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Visa">
+                        <span class="payment-icon visa">V</span>
+                        <span class="payment-details"><b>Visa</b><small>Card ending ···· 4242</small></span>
+                    </label>
+                </div>
+
+                <label for="topUpAmount">Top-up amount (Rs)</label>
+                <input id="topUpAmount" type="number" min="1" placeholder="Enter amount">
+                <button class="primary-button" type="button" onclick="topUpWallet()">Add funds</button>
+                <p id="walletAlert" class="system-alert" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="card">
+                <h2>Wallet activity</h2>
+                <div class="history-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Payment method</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="walletTransactions"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <a class="button-link" href="rider.html">Back to rider dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var walletPageAllowed = requireRole('rider');
+
+        var walletBalance = 2500;
+        var walletTransactions = [
+            {
+                date: new Date().toLocaleDateString(),
+                method: 'JazzCash',
+                amount: 1500,
+                status: 'Preview'
+            }
+        ];
+
+        function showWalletAlert(message, type) {
+            var alertBox = document.getElementById('walletAlert');
+            alertBox.innerText = message;
+            alertBox.className = 'system-alert ' + type;
+        }
+
+        function showWalletTransactions() {
+            var transactionRows = document.getElementById('walletTransactions');
+            transactionRows.innerHTML = '';
+
+            for (var i = 0; i < walletTransactions.length; i++) {
+                var transaction = walletTransactions[i];
+                var row = document.createElement('tr');
+                row.innerHTML = '<td>' + transaction.date + '</td><td>' + transaction.method +
+                    '</td><td>Rs ' + transaction.amount.toLocaleString() +
+                    '</td><td><span class="history-status completed">' + transaction.status + '</span></td>';
+                transactionRows.appendChild(row);
+            }
+        }
+
+        function topUpWallet() {
+            var amount = Number(document.getElementById('topUpAmount').value);
+            var paymentOptions = document.getElementsByName('paymentMethod');
+            var selectedMethod = '';
+
+            for (var i = 0; i < paymentOptions.length; i++) {
+                if (paymentOptions[i].checked) {
+                    selectedMethod = paymentOptions[i].value;
+                    break;
+                }
+            }
+
+            if (amount <= 0) {
+                showWalletAlert('Enter an amount greater than zero.', 'error');
+                return;
+            }
+
+            if (selectedMethod == '') {
+                showWalletAlert('Choose a payment method first.', 'error');
+                return;
+            }
+
+            walletBalance = walletBalance + amount;
+            walletTransactions.unshift({
+                date: new Date().toLocaleDateString(),
+                method: selectedMethod,
+                amount: amount,
+                status: 'Preview'
+            });
+            document.getElementById('walletBalance').innerText = walletBalance.toLocaleString();
+            document.getElementById('topUpAmount').value = '';
+            showWalletTransactions();
+            showWalletAlert('Top-up preview: Rs ' + amount + ' with ' + selectedMethod + '.', 'success');
+        }
+
+        if (walletPageAllowed) {
+            document.getElementById('walletBalance').innerText = walletBalance.toLocaleString();
+            showWalletTransactions();
+        }
+    </script>
+</body>
+</html>

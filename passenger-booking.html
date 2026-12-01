@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Book a Ride</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main class="form-layout">
+            <section class="page-heading">
+                <p class="eyebrow">PASSENGER SPACE</p>
+                <h1>Book a ride or parcel</h1>
+                <p>Enter your trip details and fare offer.</p>
+            </section>
+
+            <section class="card">
+                <label for="type">Request type</label>
+                <select id="type" onchange="showRequestFields()">
+                    <option value="ride">Ride</option>
+                    <option value="parcel">Parcel</option>
+                </select>
+
+                <div id="rideFields">
+                    <label for="rideType">Ride type</label>
+                    <select id="rideType">
+                        <option value="bike">Bike</option>
+                        <option value="rickshaw">Rickshaw</option>
+                        <option value="car">Car</option>
+                        <option value="airplane">Airplane</option>
+                    </select>
+                </div>
+
+                <label for="pickup">Pickup location</label>
+                <input id="pickup" type="text">
+
+                <label for="destination">Destination</label>
+                <input id="destination" type="text">
+
+                <label for="fare">Your fare offer (Rs)</label>
+                <input id="fare" type="number" min="1">
+
+                <div id="parcelFields" class="rider-fields" style="display:none">
+                    <label for="item">Parcel item</label>
+                    <input id="item" type="text">
+
+                    <label for="receiver">Receiver name</label>
+                    <input id="receiver" type="text">
+                </div>
+
+                <button class="primary-button" type="button" onclick="requestRide()">Review request</button>
+                <p id="requestAlert" class="system-alert" role="status" aria-live="polite"></p>
+            </section>
+
+            <a class="button-link" href="passenger.html">Back to passenger dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        requireRole('passenger');
+
+        function showRequestFields() {
+            var requestType = document.getElementById('type').value;
+            var rideFields = document.getElementById('rideFields');
+            var parcelFields = document.getElementById('parcelFields');
+
+            if (requestType == 'parcel') {
+                rideFields.style.display = 'none';
+                parcelFields.style.display = 'block';
+            } else {
+                rideFields.style.display = 'block';
+                parcelFields.style.display = 'none';
+            }
+        }
+
+        function showRequestAlert(message, type) {
+            var alertBox = document.getElementById('requestAlert');
+            alertBox.innerText = message;
+            alertBox.className = 'system-alert ' + type;
+        }
+
+        function requestRide() {
+            var pickup = document.getElementById('pickup').value.trim();
+            var destination = document.getElementById('destination').value.trim();
+            var fare = Number(document.getElementById('fare').value);
+            var requestType = document.getElementById('type').value;
+
+            if (pickup == '' || destination == '') {
+                showRequestAlert('Enter both pickup and destination.', 'error');
+            } else if (fare <= 0) {
+                showRequestAlert('Enter a fare greater than zero.', 'error');
+            } else if (requestType == 'parcel' && document.getElementById('item').value.trim() == '') {
+                showRequestAlert('Enter the parcel item.', 'error');
+            } else if (requestType == 'parcel' && document.getElementById('receiver').value.trim() == '') {
+                showRequestAlert('Enter the receiver name.', 'error');
+            } else {
+                var requestDescription = 'Your ' + requestType + ' request details are ready.';
+
+                if (requestType == 'ride') {
+                    requestDescription = 'Your ' + document.getElementById('rideType').value + ' ride details are ready.';
+                }
+
+                showRequestAlert(requestDescription, 'success');
+            }
+        }
+    </script>
+</body>
+</html>

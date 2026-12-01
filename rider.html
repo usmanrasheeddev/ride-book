@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Rider Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">RIDER SPACE</p>
+                <h1>Welcome, <span id="profileName"></span></h1>
+                <p>Open a section to see your rider information.</p>
+            </section>
+
+            <section class="dashboard-grid">
+                <a class="dashboard-card" href="rider-profile.html">
+                    <span class="dashboard-icon">●</span>
+                    <h2>Profile &amp; documents</h2>
+                    <p>View your profile, vehicle and registration documents.</p>
+                    <span class="dashboard-action">Open profile →</span>
+                </a>
+                <a class="dashboard-card" href="rider-wallet.html">
+                    <span class="dashboard-icon">Rs</span>
+                    <h2>Wallet &amp; top-up</h2>
+                    <p>Choose a payment option and view wallet activity.</p>
+                    <span class="dashboard-action">Open wallet →</span>
+                </a>
+                <a class="dashboard-card" href="rider-performance.html">
+                    <span class="dashboard-icon">↗</span>
+                    <h2>Performance</h2>
+                    <p>See ride totals, earnings and daily performance.</p>
+                    <span class="dashboard-action">View performance →</span>
+                </a>
+                <a class="dashboard-card" href="rider-ratings.html">
+                    <span class="dashboard-icon">★</span>
+                    <h2>Ratings &amp; reviews</h2>
+                    <p>Review your average rating and customer feedback.</p>
+                    <span class="dashboard-action">View ratings →</span>
+                </a>
+                <a class="dashboard-card" href="rider-history.html">
+                    <span class="dashboard-icon">◷</span>
+                    <h2>Orders &amp; ride history</h2>
+                    <p>Review ride dates, routes, earnings and statuses.</p>
+                    <span class="dashboard-action">View orders →</span>
+                </a>
+                <a class="dashboard-card dashboard-card-alert" href="rider-sos.html">
+                    <span class="dashboard-icon">!</span>
+                    <h2>Emergency SOS</h2>
+                    <p>Send an emergency alert and view its status.</p>
+                    <span class="dashboard-action">Open SOS →</span>
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var riderPageAllowed = requireRole('rider');
+
+        if (riderPageAllowed) {
+            showProfile(getCurrentUser());
+        }
+    </script>
+</body>
+</html>

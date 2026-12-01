@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Beginner Project Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">BEGINNER FRIENDLY GUIDE</p>
+                <h1>How the RideGo project works</h1>
+                <p>A step-by-step explanation of the pages, features, HTML, JavaScript and CSS used in this project.</p>
+            </section>
+
+            <div class="guide-layout">
+                <div class="guide-content">
+                    <section class="card guide-section" id="overview">
+                        <h2>1. Project overview</h2>
+                        <p>RideGo is a small ride-booking website example. It has separate areas for passengers, riders and an administrator. The pages are made with plain HTML, CSS and JavaScript. No Java programming language, server or database is used here.</p>
+                        <p>Some parts are working browser demonstrations, while trips, ratings and performance use example data. The guide points out which is which so you know what the buttons actually do.</p>
+                        <div class="guide-note"><b>Important:</b> This is a learning project, not a real ride or payment service. SOS alerts stay in the same browser and do not call emergency services or notify someone over the internet.</div>
+                    </section>
+
+                    <section class="card guide-section" id="getting-started">
+                        <h2>2. Open and use the website</h2>
+                        <ol>
+                            <li>Start a local web server in the project folder. For example, run <span class="inline-code">python3 -m http.server 8000</span>.</li>
+                            <li>Open <span class="inline-code">http://localhost:8000</span> in a browser.</li>
+                            <li>On the login page, choose Passenger, Rider or Admin, then enter that account's phone and password.</li>
+                            <li>To create a passenger or rider account, choose <b>Create an account</b>. New riders need admin approval before their login becomes active.</li>
+                        </ol>
+                        <p>The built-in admin example uses phone <span class="inline-code">admin</span> and password <span class="inline-code">admin123</span>. These are sample credentials in the browser-side code, not secure production credentials.</p>
+                        <p>Opening pages through a local web server is better than double-clicking HTML files. A web server provides a consistent website origin, which browsers use for local storage.</p>
+                    </section>
+
+                    <section class="card guide-section" id="files">
+                        <h2>3. Every project file</h2>
+                        <div class="history-scroll">
+                            <table class="guide-table">
+                                <thead><tr><th>File</th><th>What it contains</th></tr></thead>
+                                <tbody>
+                                    <tr><td><a href="index.html">index.html</a></td><td>Welcome page and login form. Checks the selected role, phone and password.</td></tr>
+                                    <tr><td><a href="register.html">register.html</a></td><td>Passenger and rider registration form, profile picture preview, document selection and validation.</td></tr>
+                                    <tr><td><a href="app.js">app.js</a></td><td>Shared browser functions: account storage, role checks, navbar, profile display, SOS and sample rides.</td></tr>
+                                    <tr><td><a href="style.css">style.css</a></td><td>Shared design rules for colors, cards, buttons, tables, forms and smaller screens.</td></tr>
+                                    <tr><td><a href="passenger.html">passenger.html</a></td><td>Passenger dashboard with links to separate passenger features.</td></tr>
+                                    <tr><td><a href="passenger-booking.html">passenger-booking.html</a></td><td>Ride or parcel request form and its basic validation.</td></tr>
+                                    <tr><td><a href="passenger-profile.html">passenger-profile.html</a></td><td>Passenger name, phone and profile picture.</td></tr>
+                                    <tr><td><a href="passenger-history.html">passenger-history.html</a></td><td>Example passenger trips displayed in a table.</td></tr>
+                                    <tr><td><a href="passenger-sos.html">passenger-sos.html</a></td><td>Passenger SOS button and locally saved alert list.</td></tr>
+                                    <tr><td><a href="rider.html">rider.html</a></td><td>Rider dashboard with links to profile, wallet, performance, ratings, orders and SOS.</td></tr>
+                                    <tr><td><a href="rider-profile.html">rider-profile.html</a></td><td>Rider contact information, vehicle details and selected document file names.</td></tr>
+                                    <tr><td><a href="rider-wallet.html">rider-wallet.html</a></td><td>Payment method examples, top-up preview, amount check and activity table.</td></tr>
+                                    <tr><td><a href="rider-performance.html">rider-performance.html</a></td><td>Ride counts, earnings and a seven-day example summary.</td></tr>
+                                    <tr><td><a href="rider-ratings.html">rider-ratings.html</a></td><td>Example ride ratings, rating average, star breakdown and review text.</td></tr>
+                                    <tr><td><a href="rider-history.html">rider-history.html</a></td><td>Rider trip examples, dates, fares, routes and statuses.</td></tr>
+                                    <tr><td><a href="rider-sos.html">rider-sos.html</a></td><td>Rider SOS button and locally saved alert list.</td></tr>
+                                    <tr><td><a href="admin.html">admin.html</a></td><td>Admin dashboard with links to accounts and SOS alerts.</td></tr>
+                                    <tr><td><a href="admin-accounts.html">admin-accounts.html</a></td><td>Lists local accounts and allows the admin example to approve pending riders.</td></tr>
+                                    <tr><td><a href="admin-sos.html">admin-sos.html</a></td><td>Lists local SOS alerts and lets the admin mark one handled.</td></tr>
+                                    <tr><td><a href="details.html">details.html</a></td><td>This beginner guide.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="card guide-section" id="user-journeys">
+                        <h2>4. What each person can do</h2>
+                        <h3>Passenger</h3>
+                        <ol>
+                            <li>Register with name, phone and password.</li>
+                            <li>Log in by selecting Passenger.</li>
+                            <li>Open the passenger dashboard and choose booking, profile, history or SOS.</li>
+                            <li>The booking page checks that locations and a positive fare are entered. Parcel requests also need an item and receiver name.</li>
+                        </ol>
+                        <p>Submitting a booking form only displays a confirmation message. It does not create a real order or make a ride appear in history.</p>
+
+                        <h3>Rider</h3>
+                        <ol>
+                            <li>Register as a Rider with a 13-digit CNIC, vehicle number and required files.</li>
+                            <li>The account starts with status <span class="inline-code">pending</span>.</li>
+                            <li>An administrator can approve the account on the Accounts page.</li>
+                            <li>After approval, log in by selecting Rider and open the rider dashboard.</li>
+                            <li>Use the dashboard cards to open the profile, wallet, performance, ratings, ride history or SOS page.</li>
+                        </ol>
+
+                        <h3>Administrator</h3>
+                        <p>The built-in admin can view browser-stored accounts, approve pending riders, and review or resolve SOS alerts. The admin pages run in this browser; they are not connected to another person's computer.</p>
+                    </section>
+
+                    <section class="card guide-section" id="registration">
+                        <h2>5. Registration and uploads</h2>
+                        <p>All users enter a name, an 11-digit phone number, a password of at least six characters and the same password again. The phone number must not already belong to another account.</p>
+                        <p>Riders also provide their CNIC and vehicle number, then select:</p>
+                        <ul>
+                            <li>CNIC front picture</li>
+                            <li>CNIC back picture</li>
+                            <li>Driving licence image or PDF</li>
+                            <li>Vehicle registration card front and back</li>
+                            <li>Vehicle picture</li>
+                        </ul>
+                        <p>The browser checks that a file was selected and remembers its filename. These document file contents are not uploaded or saved. The optional profile picture is read as a browser data URL and stored with the account; a large image can fill the browser's storage.</p>
+                    </section>
+
+                    <section class="card guide-section" id="storage">
+                        <h2>6. Where the data lives</h2>
+                        <p><span class="inline-code">localStorage</span> is a small storage area provided by the browser. In this project, accounts are stored under the key <span class="inline-code">rideGoUsers</span>, the signed-in phone under <span class="inline-code">rideGoCurrentPhone</span>, and SOS records under <span class="inline-code">rideGoSos</span>.</p>
+                        <p>JavaScript objects and arrays need to be converted to text before storing them. <span class="inline-code">JSON.stringify()</span> does that conversion; <span class="inline-code">JSON.parse()</span> reads the text back into JavaScript data.</p>
+                        <pre class="guide-code"><code>// Turn an array into text so the browser can save it
+var savedText = JSON.stringify(users);
+localStorage.setItem('rideGoUsers', savedText);
+
+// Read the text later and turn it back into an array
+var textFromBrowser = localStorage.getItem('rideGoUsers');
+var usersAgain = JSON.parse(textFromBrowser);</code></pre>
+                        <p>All pages opened from the same browser and local address can use this storage. It is not shared with another device, browser, or real admin. Clearing browser data removes these saved accounts and SOS records.</p>
+                        <div class="guide-note"><b>Security warning:</b> This is demonstration storage, not secure account storage. Passwords are stored as ordinary browser data, and role checks in JavaScript can be bypassed. Do not enter real passwords, identity documents or sensitive information.</div>
+                    </section>
+
+                    <section class="card guide-section" id="features">
+                        <h2>7. How the buttons work</h2>
+                        <h3>Login and role checks</h3>
+                        <p>The login script goes through the users array. It looks for a matching phone, password and role. A pending rider is stopped until approval. <span class="inline-code">requireRole('rider')</span> and similar calls check that the current browser account has the role needed for a page.</p>
+
+                        <h3>Navbar and profile</h3>
+                        <p><span class="inline-code">updateNavbar()</span> checks the current user's role and displays the matching page link. <span class="inline-code">showProfile(user)</span> copies the user's name, phone and picture into page elements.</p>
+
+                        <h3>SOS alerts</h3>
+                        <p>The SOS button asks for confirmation, creates an alert with the user's name, phone, role and time, and stores the alert in browser localStorage. The admin can change its status from <span class="inline-code">open</span> to <span class="inline-code">handled</span>. It does not call emergency services, send SMS or send data over the internet.</p>
+
+                        <h3>Wallet and payment options</h3>
+                        <p>JazzCash, Easypaisa and Visa are visual examples. The form checks that the amount is greater than zero and shows a top-up preview. No payment is processed, and the balance/activity on that page reset when it is reloaded. Do not enter real card details.</p>
+
+                        <h3>Ride history and performance</h3>
+                        <p>Passenger history rows are static HTML examples. Rider history, performance and ratings use sample trips returned by <span class="inline-code">getSampleRiderTrips()</span>. The performance page loops over that list to count completed/cancelled trips and add earnings. It groups those examples into the most recent seven calendar days. These values are not calculated from submitted booking forms.</p>
+
+                        <h3>Alerts on forms</h3>
+                        <p>Form pages test one rule at a time and show success or error text next to the button. Examples include an empty location, invalid fare, missing parcel details, missing rider documents or a top-up amount that is zero.</p>
+                    </section>
+
+                    <section class="card guide-section" id="html-words">
+                        <h2>8. HTML words for beginners</h2>
+                        <div class="history-scroll">
+                            <table class="guide-table">
+                                <thead><tr><th>Word/code</th><th>Meaning</th></tr></thead>
+                                <tbody>
+                                    <tr><td><span class="inline-code">&lt;!DOCTYPE html&gt;</span></td><td>Tells the browser to read the page using modern HTML rules.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;html&gt;</span></td><td>The outer element that contains the whole web page.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;head&gt;</span></td><td>Page information for the browser, such as the title and CSS link.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;meta&gt;</span></td><td>Information about the page. The viewport setting helps mobile sizing.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;title&gt;</span></td><td>The text shown in the browser tab.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;body&gt;</span></td><td>The visible content of the page.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;header&gt;</span></td><td>The top area, commonly containing a logo and navigation.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;nav&gt;</span></td><td>A group of links used to move around the website.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;main&gt;</span></td><td>The main content of that page.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;section&gt;</span></td><td>A related group of content, such as a profile or booking form.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;h1&gt;</span> to <span class="inline-code">&lt;h3&gt;</span></td><td>Headings. The number describes the heading level; h1 is the main heading.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;p&gt;</span></td><td>A paragraph of text.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;a href="..."&gt;</span></td><td>A link. The href value says which page opens when clicked.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;label&gt;</span></td><td>A readable name for a form input. Its for value should match the input id.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;input&gt;</span></td><td>A form control, such as text, password, number or file selection.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;select&gt;</span> and <span class="inline-code">&lt;option&gt;</span></td><td>A dropdown and one choice inside that dropdown.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;button&gt;</span></td><td>A clickable control. onclick can tell JavaScript which function to run.</td></tr>
+                                    <tr><td><span class="inline-code">id</span></td><td>A unique name for one HTML element. JavaScript can find it by this name.</td></tr>
+                                    <tr><td><span class="inline-code">class</span></td><td>A reusable label for styling one or more elements with CSS.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;table&gt;</span>, <span class="inline-code">&lt;tr&gt;</span>, <span class="inline-code">&lt;th&gt;</span>, <span class="inline-code">&lt;td&gt;</span></td><td>A table, its rows, its heading cells and its normal data cells.</td></tr>
+                                    <tr><td><span class="inline-code">&lt;script&gt;</span></td><td>JavaScript written inside the page, or a link to a JavaScript file.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3>HTML attribute meaning</h3>
+                        <p>An <b>attribute</b> adds extra information to a tag. For example, <span class="inline-code">type="password"</span> tells an input to hide typed characters, and <span class="inline-code">accept="image/*"</span> suggests image files in the file picker.</p>
+                    </section>
+
+                    <section class="card guide-section" id="javascript-words">
+                        <h2>9. JavaScript words for beginners</h2>
+                        <div class="history-scroll">
+                            <table class="guide-table">
+                                <thead><tr><th>Word/code</th><th>Beginner meaning</th></tr></thead>
+                                <tbody>
+                                    <tr><td><span class="inline-code">var</span></td><td>Creates a named place to keep a value. Example: <span class="inline-code">var fare = 500;</span></td></tr>
+                                    <tr><td><span class="inline-code">function</span></td><td>A named group of instructions that can be run when needed.</td></tr>
+                                    <tr><td><span class="inline-code">return</span></td><td>Stops a function and optionally sends a result back.</td></tr>
+                                    <tr><td><span class="inline-code">if</span></td><td>Runs its code only when a condition is true.</td></tr>
+                                    <tr><td><span class="inline-code">else if</span></td><td>Checks another condition if the earlier if condition was false.</td></tr>
+                                    <tr><td><span class="inline-code">else</span></td><td>Runs when none of the earlier conditions were true.</td></tr>
+                                    <tr><td><span class="inline-code">for</span></td><td>Repeats code. Here it is often used to check every account or trip in an array.</td></tr>
+                                    <tr><td><span class="inline-code">==</span></td><td>Compares two values. In production code, strict comparison (<span class="inline-code">===</span>) is usually preferred.</td></tr>
+                                    <tr><td><span class="inline-code">!=</span></td><td>Checks whether two values are different.</td></tr>
+                                    <tr><td><span class="inline-code">&amp;&amp;</span></td><td>Logical “and”: both conditions must be true.</td></tr>
+                                    <tr><td><span class="inline-code">||</span></td><td>Logical “or”: at least one condition must be true.</td></tr>
+                                    <tr><td><span class="inline-code">null</span></td><td>A deliberate “no value” result, used when a matching account was not found.</td></tr>
+                                    <tr><td><span class="inline-code">[]</span></td><td>An array: an ordered list of values, such as a list of users or rides.</td></tr>
+                                    <tr><td><span class="inline-code">{}</span></td><td>An object: a group of named values, such as one user's name, role and phone.</td></tr>
+                                    <tr><td><span class="inline-code">object.name</span></td><td>Reads a named value from an object. Example: <span class="inline-code">user.name</span>.</td></tr>
+                                    <tr><td><span class="inline-code">array.length</span></td><td>How many items are in an array, or how many characters are in a text string.</td></tr>
+                                    <tr><td><span class="inline-code">array.push(item)</span></td><td>Adds an item to the end of an array.</td></tr>
+                                    <tr><td><span class="inline-code">array.unshift(item)</span></td><td>Adds an item to the beginning of an array.</td></tr>
+                                    <tr><td><span class="inline-code">Number(value)</span></td><td>Tries to convert text into a number so amounts can be checked or added.</td></tr>
+                                    <tr><td><span class="inline-code">Date</span></td><td>A built-in JavaScript tool for the current time, dates and date formatting.</td></tr>
+                                    <tr><td><span class="inline-code">document</span></td><td>The browser's JavaScript representation of the current HTML page.</td></tr>
+                                    <tr><td><span class="inline-code">getElementById()</span></td><td>Finds one HTML element using its id.</td></tr>
+                                    <tr><td><span class="inline-code">.value</span></td><td>Gets or sets the value typed or selected in an input or dropdown.</td></tr>
+                                    <tr><td><span class="inline-code">.innerText</span></td><td>Gets or changes the visible text inside an element.</td></tr>
+                                    <tr><td><span class="inline-code">.innerHTML</span></td><td>Gets or changes the HTML inside an element. Only use trusted text here; untrusted text should be shown as text.</td></tr>
+                                    <tr><td><span class="inline-code">.style</span></td><td>Lets JavaScript change a visual CSS setting, such as showing or hiding a form section.</td></tr>
+                                    <tr><td><span class="inline-code">onclick</span></td><td>An event handler: run a function when the user clicks something.</td></tr>
+                                    <tr><td><span class="inline-code">.checked</span></td><td>For a checkbox or radio button, says whether it is selected.</td></tr>
+                                    <tr><td><span class="inline-code">JSON.parse()</span></td><td>Changes JSON text into JavaScript values.</td></tr>
+                                    <tr><td><span class="inline-code">JSON.stringify()</span></td><td>Changes JavaScript values into JSON text.</td></tr>
+                                    <tr><td><span class="inline-code">try / catch</span></td><td>Runs code that might fail and handles a known error, for example browser storage being full.</td></tr>
+                                    <tr><td><span class="inline-code">FileReader</span></td><td>A browser tool that reads a selected file, used here to preview a profile picture.</td></tr>
+                                    <tr><td><span class="inline-code">.toFixed(1)</span></td><td>Formats a number with one digit after the decimal point, such as 4.5.</td></tr>
+                                    <tr><td><span class="inline-code">.toLocaleString()</span></td><td>Formats a number in a reader-friendly way, such as 2,500.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>What does a function call look like?</h3>
+                        <pre class="guide-code"><code>showMessage('Please enter a fare.');</code></pre>
+                        <p><span class="inline-code">showMessage</span> is the function name. Parentheses call (run) the function. The words inside quotes are a text value, also called a string. The semicolon marks the end of that instruction.</p>
+
+                        <h3>What does an if/else check look like?</h3>
+                        <pre class="guide-code"><code>if (fare &lt;= 0) {
+    showMessage('Enter a fare greater than zero.');
+} else {
+    showMessage('The fare is valid.');
+}</code></pre>
+                        <p>The condition is inside parentheses. Curly braces group the instructions to run. The first message appears when the fare is zero or less; otherwise the second message appears.</p>
+                    </section>
+
+                    <section class="card guide-section" id="css-words">
+                        <h2>10. CSS words for beginners</h2>
+                        <div class="history-scroll">
+                            <table class="guide-table">
+                                <thead><tr><th>Word/code</th><th>Meaning</th></tr></thead>
+                                <tbody>
+                                    <tr><td><span class="inline-code">selector</span></td><td>The part before curly braces that chooses which HTML elements to style. Example: <span class="inline-code">body</span> or <span class="inline-code">.card</span>.</td></tr>
+                                    <tr><td><span class="inline-code">property</span></td><td>The style setting name, such as <span class="inline-code">color</span> or <span class="inline-code">padding</span>.</td></tr>
+                                    <tr><td><span class="inline-code">value</span></td><td>The setting chosen for a property, such as <span class="inline-code">#fff</span> for white.</td></tr>
+                                    <tr><td><span class="inline-code">.class</span></td><td>A CSS selector for HTML elements with that class name. The dot means “class”.</td></tr>
+                                    <tr><td><span class="inline-code">#id</span></td><td>A CSS selector for the element with that id. The hash means “id”.</td></tr>
+                                    <tr><td><span class="inline-code">box-sizing: border-box</span></td><td>Makes an element's width include its padding and border, so it is easier to size.</td></tr>
+                                    <tr><td><span class="inline-code">margin</span></td><td>Space outside an element.</td></tr>
+                                    <tr><td><span class="inline-code">padding</span></td><td>Space between an element's content and its border.</td></tr>
+                                    <tr><td><span class="inline-code">border</span></td><td>A line around an element.</td></tr>
+                                    <tr><td><span class="inline-code">border-radius</span></td><td>Rounds the corners.</td></tr>
+                                    <tr><td><span class="inline-code">display: flex</span></td><td>Arranges child elements in a flexible row or column.</td></tr>
+                                    <tr><td><span class="inline-code">display: grid</span></td><td>Arranges child elements in rows and columns.</td></tr>
+                                    <tr><td><span class="inline-code">gap</span></td><td>Space between flex or grid children.</td></tr>
+                                    <tr><td><span class="inline-code">box-shadow</span></td><td>A shadow behind an element, used to make cards stand out.</td></tr>
+                                    <tr><td><span class="inline-code">background</span></td><td>The color or image behind an element's contents.</td></tr>
+                                    <tr><td><span class="inline-code">@media</span></td><td>A responsive rule that applies only at certain screen sizes, such as a phone width.</td></tr>
+                                    <tr><td><span class="inline-code">:hover</span></td><td>A state applied while the mouse pointer is over an element.</td></tr>
+                                    <tr><td><span class="inline-code">:focus</span></td><td>A state applied when an element is selected by keyboard or clicked for input.</td></tr>
+                                    <tr><td><span class="inline-code">transition</span></td><td>Makes a visual change happen smoothly over a short time.</td></tr>
+                                    <tr><td><span class="inline-code">rem</span>, <span class="inline-code">px</span>, <span class="inline-code">%</span></td><td>CSS units: relative text sizing, fixed screen pixels and a percentage of available space.</td></tr>
+                                    <tr><td><span class="inline-code">#3859c7</span></td><td>A hexadecimal color value. Each pair represents red, green and blue color strength.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <pre class="guide-code"><code>.card {
+    padding: 20px;          /* space inside the card */
+    background: #fff;       /* white background */
+    border-radius: 16px;    /* rounded corners */
+}</code></pre>
+                    </section>
+
+                    <section class="card guide-section" id="limitations">
+                        <h2>11. Current limits and next steps</h2>
+                        <ul>
+                            <li><b>No server:</b> two users on different devices cannot share rides, accounts or alerts.</li>
+                            <li><b>Not real authentication:</b> passwords and role data are visible in browser storage. A real app needs a secure server and hashed passwords.</li>
+                            <li><b>No real payment:</b> payment cards are visual examples; no money moves.</li>
+                            <li><b>Example history:</b> trip history, daily totals, ratings and reviews use sample data.</li>
+                            <li><b>Booking is a form demonstration:</b> it validates fields but does not assign a rider or store an order.</li>
+                            <li><b>Document contents:</b> rider document files are selected in the form, but their contents are not uploaded or saved; the app keeps filenames.</li>
+                            <li><b>SOS limitation:</b> SOS is stored only in this browser. It is not an emergency service.</li>
+                        </ul>
+                        <p>To make the project production-ready, it would need a secure backend, database, real authentication, protected document uploads, payment provider integration, and properly routed emergency notifications.</p>
+                    </section>
+                </div>
+
+                <aside class="card guide-toc">
+                    <h2>Contents</h2>
+                    <a href="#overview">Project overview</a>
+                    <a href="#getting-started">Open and use</a>
+                    <a href="#files">Project files</a>
+                    <a href="#user-journeys">Passenger, rider, admin</a>
+                    <a href="#registration">Registration and uploads</a>
+                    <a href="#storage">Browser storage</a>
+                    <a href="#features">How features work</a>
+                    <a href="#html-words">HTML glossary</a>
+                    <a href="#javascript-words">JavaScript glossary</a>
+                    <a href="#css-words">CSS glossary</a>
+                    <a href="#limitations">Limits and next steps</a>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        updateNavbar();
+    </script>
+</body>
+</html>

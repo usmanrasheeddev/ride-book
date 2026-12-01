@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">ADMIN SPACE</p>
+                <h1>Welcome, <span id="profileName"></span></h1>
+                <p>Choose an admin section to manage.</p>
+            </section>
+
+            <section class="dashboard-grid dashboard-grid-small">
+                <a class="dashboard-card" href="admin-accounts.html">
+                    <span class="dashboard-icon">◎</span>
+                    <h2>Accounts &amp; rider approvals</h2>
+                    <p>Review registered passengers, rider details and applications.</p>
+                    <span class="dashboard-action">Manage accounts →</span>
+                </a>
+                <a class="dashboard-card dashboard-card-alert" href="admin-sos.html">
+                    <span class="dashboard-icon">!</span>
+                    <h2>Emergency SOS alerts</h2>
+                    <p>Review emergency alerts and mark them handled.</p>
+                    <span class="dashboard-action">Review alerts →</span>
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var adminPageAllowed = requireRole('admin');
+
+        if (adminPageAllowed) {
+            showProfile(getCurrentUser());
+        }
+    </script>
+</body>
+</html>

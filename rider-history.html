@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Rider Ride History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">RIDER SPACE</p>
+                <h1><span id="historyOwner"></span>'s ride history</h1>
+                <p>Previous rides, earnings, and trip status.</p>
+            </section>
+
+            <section class="card">
+                <div class="history-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Ride</th>
+                                <th>Route</th>
+                                <th>Earnings</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rideHistoryRows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <a class="button-link" href="rider.html">Back to rider page</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var riderHistoryAllowed = requireRole('rider');
+
+        if (riderHistoryAllowed) {
+            var rider = getCurrentUser();
+            var riderTrips = getSampleRiderTrips();
+            document.getElementById('historyOwner').innerText = rider.name;
+
+            var historyRows = document.getElementById('rideHistoryRows');
+
+            for (var i = 0; i < riderTrips.length; i++) {
+                var row = document.createElement('tr');
+                var statusClass = 'cancelled';
+
+                if (riderTrips[i].status == 'Completed') {
+                    statusClass = 'completed';
+                }
+
+                row.innerHTML = '<td>' + riderTrips[i].date.toLocaleDateString() + '</td><td>' +
+                    riderTrips[i].type + '</td><td>' + riderTrips[i].route + '</td><td>Rs ' +
+                    riderTrips[i].amount.toLocaleString() + '</td><td><span class="history-status ' +
+                    statusClass + '">' + riderTrips[i].status + '</span></td>';
+                historyRows.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>

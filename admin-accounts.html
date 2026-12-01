@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Account Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">ADMIN SPACE</p>
+                <h1>Accounts &amp; rider approvals</h1>
+                <p>Review passenger accounts, rider details and applications.</p>
+            </section>
+
+            <section class="card">
+                <h2>Registered accounts</h2>
+                <div id="userList" class="user-list"></div>
+            </section>
+
+            <a class="button-link" href="admin.html">Back to admin dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var accountsPageAllowed = requireRole('admin');
+
+        function approveRider(phone) {
+            var users = getUsers();
+
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].phone == phone && users[i].role == 'rider') {
+                    users[i].status = 'active';
+                    break;
+                }
+            }
+
+            if (saveUsers(users)) {
+                showMessage('Rider account approved.');
+                if (accountsPageAllowed) {
+                    showAccounts();
+                }
+            }
+        }
+
+        function showAccountCard(user) {
+            var card = document.createElement('article');
+            card.className = 'user-row';
+
+            if (user.profilePhoto != '') {
+                var picture = document.createElement('img');
+                picture.className = 'user-picture';
+                picture.src = user.profilePhoto;
+                picture.alt = user.name + ' profile picture';
+                card.appendChild(picture);
+            }
+
+            var details = document.createElement('div');
+            details.className = 'user-details';
+
+            var name = document.createElement('h3');
+            name.innerText = user.name;
+            details.appendChild(name);
+
+            var roleAndStatus = document.createElement('p');
+            roleAndStatus.innerText = user.role + ' · ' + user.status + ' · ' + user.phone;
+            details.appendChild(roleAndStatus);
+
+            if (user.role == 'rider') {
+                var vehicle = document.createElement('p');
+                vehicle.innerText = 'Vehicle: ' + user.vehicle + ' · CNIC: ' + user.cnic;
+                details.appendChild(vehicle);
+
+                var documents = document.createElement('p');
+
+                if (user.documents.length > 0) {
+                    documents.innerText = 'Selected files: ' + user.documents.join(', ');
+                } else {
+                    documents.innerText = 'No document file names saved.';
+                }
+
+                details.appendChild(documents);
+            }
+
+            card.appendChild(details);
+
+            if (user.role == 'rider' && user.status == 'pending') {
+                var approveButton = document.createElement('button');
+                approveButton.className = 'primary-button';
+                approveButton.innerText = 'Approve rider';
+                approveButton.onclick = function () {
+                    approveRider(user.phone);
+                };
+                card.appendChild(approveButton);
+            }
+
+            return card;
+        }
+
+        function showAccounts() {
+            var userList = document.getElementById('userList');
+            var users = getUsers();
+            userList.innerHTML = '';
+
+            for (var i = 0; i < users.length; i++) {
+                userList.appendChild(showAccountCard(users[i]));
+            }
+        }
+
+        showAccounts();
+    </script>
+</body>
+</html>

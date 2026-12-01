@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Passenger Ride History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">PASSENGER SPACE</p>
+                <h1><span id="historyOwner"></span>'s ride history</h1>
+                <p>Previous rides and parcel deliveries.</p>
+            </section>
+
+            <section class="card">
+                <div class="history-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Route</th>
+                                <th>Fare</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15 Nov 2026</td>
+                                <td>Bike</td>
+                                <td>Home to City Centre</td>
+                                <td>Rs 450</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>10 Nov 2026</td>
+                                <td>Parcel</td>
+                                <td>City Centre to Main Market</td>
+                                <td>Rs 300</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>04 Nov 2026</td>
+                                <td>Car</td>
+                                <td>Main Market to Home</td>
+                                <td>Rs 700</td>
+                                <td><span class="history-status cancelled">Cancelled</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <a class="button-link" href="passenger.html">Back to passenger page</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var passengerHistoryAllowed = requireRole('passenger');
+
+        if (passengerHistoryAllowed) {
+            var passenger = getCurrentUser();
+            document.getElementById('historyOwner').innerText = passenger.name;
+        }
+    </script>
+</body>
+</html>

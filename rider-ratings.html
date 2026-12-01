@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Rider Ratings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">RIDER SPACE</p>
+                <h1>Ratings &amp; reviews</h1>
+                <p>See your average rating and feedback for completed rides.</p>
+            </section>
+
+            <section class="card">
+                <div class="rating-summary">
+                    <b id="averageRating">0.0</b>
+                    <span>★</span>
+                    <p>Average from <span id="ratingCount">0</span> ratings</p>
+                </div>
+                <div class="rating-breakdown">
+                    <div><span>5 stars</span><div class="rating-track"><span id="fiveStarBar"></span></div><b id="fiveStarCount">0</b></div>
+                    <div><span>4 stars</span><div class="rating-track"><span id="fourStarBar"></span></div><b id="fourStarCount">0</b></div>
+                    <div><span>3 stars</span><div class="rating-track"><span id="threeStarBar"></span></div><b id="threeStarCount">0</b></div>
+                    <div><span>2 stars</span><div class="rating-track"><span id="twoStarBar"></span></div><b id="twoStarCount">0</b></div>
+                    <div><span>1 star</span><div class="rating-track"><span id="oneStarBar"></span></div><b id="oneStarCount">0</b></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Customer reviews</h2>
+                <div id="ratingReviews" class="review-list"></div>
+            </section>
+
+            <a class="button-link" href="rider.html">Back to rider dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if (requireRole('rider')) {
+            var riderTrips = getSampleRiderTrips();
+            var ratingTotal = 0;
+            var ratingCount = 0;
+            var fiveStars = 0;
+            var fourStars = 0;
+            var threeStars = 0;
+            var twoStars = 0;
+            var oneStar = 0;
+            var ratingReviews = document.getElementById('ratingReviews');
+
+            for (var i = 0; i < riderTrips.length; i++) {
+                var rating = riderTrips[i].rating;
+
+                if (rating > 0) {
+                    ratingTotal = ratingTotal + rating;
+                    ratingCount++;
+
+                    if (rating == 5) {
+                        fiveStars++;
+                    } else if (rating == 4) {
+                        fourStars++;
+                    } else if (rating == 3) {
+                        threeStars++;
+                    } else if (rating == 2) {
+                        twoStars++;
+                    } else if (rating == 1) {
+                        oneStar++;
+                    }
+
+                    var review = document.createElement('article');
+                    review.className = 'review-row';
+                    review.innerHTML = '<b>' + rating + ' ★</b><span>' + riderTrips[i].review +
+                        '</span><small>' + riderTrips[i].type + ' ride · ' +
+                        riderTrips[i].date.toLocaleDateString() + '</small>';
+                    ratingReviews.appendChild(review);
+                }
+            }
+
+            var averageRating = 0;
+
+            if (ratingCount > 0) {
+                averageRating = ratingTotal / ratingCount;
+            }
+
+            document.getElementById('averageRating').innerText = averageRating.toFixed(1);
+            document.getElementById('ratingCount').innerText = ratingCount;
+            document.getElementById('fiveStarCount').innerText = fiveStars;
+            document.getElementById('fourStarCount').innerText = fourStars;
+            document.getElementById('threeStarCount').innerText = threeStars;
+            document.getElementById('twoStarCount').innerText = twoStars;
+            document.getElementById('oneStarCount').innerText = oneStar;
+
+            if (ratingCount > 0) {
+                document.getElementById('fiveStarBar').style.width = (fiveStars / ratingCount * 100) + '%';
+                document.getElementById('fourStarBar').style.width = (fourStars / ratingCount * 100) + '%';
+                document.getElementById('threeStarBar').style.width = (threeStars / ratingCount * 100) + '%';
+                document.getElementById('twoStarBar').style.width = (twoStars / ratingCount * 100) + '%';
+                document.getElementById('oneStarBar').style.width = (oneStar / ratingCount * 100) + '%';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Passenger SOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">PASSENGER SPACE</p>
+                <h1>Emergency SOS</h1>
+                <p>Send an alert for the RideGo admin to review.</p>
+            </section>
+
+            <section class="card sos-card sos-detail-card">
+                <div>
+                    <h2>Need assistance?</h2>
+                    <p>Confirm to record an SOS alert for the signed-in passenger.</p>
+                </div>
+                <button class="sos-button" type="button" onclick="sendAndRefresh()">Send SOS alert</button>
+                <p id="sosPageAlert" class="system-alert" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="card">
+                <h2>My SOS alerts</h2>
+                <div id="mySosList" class="user-list"></div>
+            </section>
+
+            <a class="button-link" href="passenger.html">Back to passenger dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var passengerSosAllowed = requireRole('passenger');
+
+        function showMySosAlerts() {
+            var currentUser = getCurrentUser();
+            var alerts = getSosAlerts();
+            var alertList = document.getElementById('mySosList');
+            alertList.innerHTML = '';
+            var foundAlert = false;
+
+            for (var i = 0; i < alerts.length; i++) {
+                if (alerts[i].phone == currentUser.phone) {
+                    foundAlert = true;
+                    var alertCard = document.createElement('article');
+                    alertCard.className = 'sos-alert-row';
+                    alertCard.innerText = 'Alert · ' + alerts[i].time + ' · ' + alerts[i].status;
+                    alertList.appendChild(alertCard);
+                }
+            }
+
+            if (foundAlert == false) {
+                alertList.innerText = 'You have no SOS alerts.';
+            }
+        }
+
+        function sendAndRefresh() {
+            var beforeCount = getSosAlerts().length;
+            sendSosAlert();
+
+            if (getSosAlerts().length > beforeCount) {
+                document.getElementById('sosPageAlert').innerText = 'SOS alert recorded.';
+                document.getElementById('sosPageAlert').className = 'system-alert success';
+            }
+
+            showMySosAlerts();
+        }
+
+        if (passengerSosAllowed) {
+            showMySosAlerts();
+        }
+    </script>
+</body>
+</html>

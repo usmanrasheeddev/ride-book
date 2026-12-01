@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Rider Performance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">RIDER SPACE</p>
+                <h1>Ride performance</h1>
+                <p>Ride counts and earnings calculated from the displayed ride list.</p>
+            </section>
+
+            <section class="card">
+                <div class="stats-grid">
+                    <div class="stat-card"><span>Total orders</span><b id="totalRides">0</b></div>
+                    <div class="stat-card"><span>Completed</span><b id="completedRides">0</b></div>
+                    <div class="stat-card"><span>Cancelled</span><b id="cancelledRides">0</b></div>
+                    <div class="stat-card"><span>Total earnings</span><b id="totalEarnings">Rs 0</b></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Daily performance · last 7 days</h2>
+                <div class="history-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Orders</th>
+                                <th>Completed</th>
+                                <th>Earnings</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dailyPerformance"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <a class="button-link" href="rider.html">Back to rider dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if (requireRole('rider')) {
+            var riderTrips = getSampleRiderTrips();
+            var completed = 0;
+            var cancelled = 0;
+            var earnings = 0;
+
+            for (var i = 0; i < riderTrips.length; i++) {
+                if (riderTrips[i].status == 'Completed') {
+                    completed++;
+                    earnings = earnings + riderTrips[i].amount;
+                } else if (riderTrips[i].status == 'Cancelled') {
+                    cancelled++;
+                }
+            }
+
+            document.getElementById('totalRides').innerText = riderTrips.length;
+            document.getElementById('completedRides').innerText = completed;
+            document.getElementById('cancelledRides').innerText = cancelled;
+            document.getElementById('totalEarnings').innerText = 'Rs ' + earnings.toLocaleString();
+
+            var dailyPerformance = document.getElementById('dailyPerformance');
+
+            for (var daysAgo = 6; daysAgo >= 0; daysAgo--) {
+                var day = getDateDaysAgo(daysAgo);
+                var orderCount = 0;
+                var completedCount = 0;
+                var dayEarnings = 0;
+
+                for (var i = 0; i < riderTrips.length; i++) {
+                    if (riderTrips[i].date.toDateString() == day.toDateString()) {
+                        orderCount++;
+
+                        if (riderTrips[i].status == 'Completed') {
+                            completedCount++;
+                            dayEarnings = dayEarnings + riderTrips[i].amount;
+                        }
+                    }
+                }
+
+                var row = document.createElement('tr');
+                row.innerHTML = '<td>' + day.toLocaleDateString() + '</td><td>' + orderCount +
+                    '</td><td>' + completedCount + '</td><td>Rs ' + dayEarnings.toLocaleString() + '</td>';
+                dailyPerformance.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>

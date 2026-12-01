@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Emergency SOS Alerts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">ADMIN SPACE</p>
+                <h1>Emergency SOS alerts</h1>
+                <p>Review incoming alerts and mark them handled.</p>
+            </section>
+
+            <section class="card">
+                <div id="sosList" class="user-list" aria-live="polite"></div>
+            </section>
+
+            <a class="button-link" href="admin.html">Back to admin dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var adminSosAllowed = requireRole('admin');
+
+        function markSosHandled(id) {
+            var alerts = getSosAlerts();
+
+            for (var i = 0; i < alerts.length; i++) {
+                if (alerts[i].id == id) {
+                    alerts[i].status = 'handled';
+                    break;
+                }
+            }
+
+            saveSosAlerts(alerts);
+            if (adminSosAllowed) {
+                showSosAlerts();
+            }
+        }
+
+        function showSosAlerts() {
+            var sosList = document.getElementById('sosList');
+            var alerts = getSosAlerts();
+            sosList.innerHTML = '';
+
+            if (alerts.length == 0) {
+                sosList.innerText = 'No emergency alerts.';
+                return;
+            }
+
+            for (var i = alerts.length - 1; i >= 0; i--) {
+                var alertCard = document.createElement('article');
+                alertCard.className = 'sos-alert-row';
+
+                var alertDetails = document.createElement('div');
+                var alertName = document.createElement('h2');
+                alertName.innerText = alerts[i].name + ' needs assistance';
+                alertDetails.appendChild(alertName);
+
+                var alertInfo = document.createElement('p');
+                alertInfo.innerText = alerts[i].role + ' · ' + alerts[i].phone + ' · ' + alerts[i].time;
+                alertDetails.appendChild(alertInfo);
+
+                var alertStatus = document.createElement('span');
+                alertStatus.className = 'history-status ' +
+                    (alerts[i].status == 'handled' ? 'completed' : 'cancelled');
+                alertStatus.innerText = alerts[i].status == 'handled' ? 'Handled' : 'Open';
+                alertDetails.appendChild(alertStatus);
+                alertCard.appendChild(alertDetails);
+
+                if (alerts[i].status == 'open') {
+                    var handledButton = document.createElement('button');
+                    handledButton.className = 'handled-button';
+                    handledButton.innerText = 'Mark handled';
+                    handledButton.onclick = function (alertId) {
+                        return function () {
+                            markSosHandled(alertId);
+                        };
+                    }(alerts[i].id);
+                    alertCard.appendChild(handledButton);
+                }
+
+                sosList.appendChild(alertCard);
+            }
+        }
+
+        showSosAlerts();
+    </script>
+</body>
+</html>

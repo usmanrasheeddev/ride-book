@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Passenger Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">PASSENGER SPACE</p>
+                <h1>Welcome, <span id="profileName"></span></h1>
+                <p>Choose an option to continue.</p>
+            </section>
+
+            <section class="dashboard-grid">
+                <a class="dashboard-card" href="passenger-booking.html">
+                    <span class="dashboard-icon">↗</span>
+                    <h2>Book a ride or parcel</h2>
+                    <p>Enter your trip details and fare offer.</p>
+                    <span class="dashboard-action">Open booking →</span>
+                </a>
+                <a class="dashboard-card" href="passenger-profile.html">
+                    <span class="dashboard-icon">●</span>
+                    <h2>My profile</h2>
+                    <p>View your account details and profile picture.</p>
+                    <span class="dashboard-action">View profile →</span>
+                </a>
+                <a class="dashboard-card" href="passenger-history.html">
+                    <span class="dashboard-icon">◷</span>
+                    <h2>Ride history</h2>
+                    <p>Review previous rides and parcel deliveries.</p>
+                    <span class="dashboard-action">View history →</span>
+                </a>
+                <a class="dashboard-card dashboard-card-alert" href="passenger-sos.html">
+                    <span class="dashboard-icon">!</span>
+                    <h2>Emergency SOS</h2>
+                    <p>Send an emergency alert and view its status.</p>
+                    <span class="dashboard-action">Open SOS →</span>
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        var passengerPageAllowed = requireRole('passenger');
+
+        if (passengerPageAllowed) {
+            var passenger = getCurrentUser();
+            showProfile(passenger);
+        }
+    </script>
+</body>
+</html>

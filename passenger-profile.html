@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Passenger Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <p class="eyebrow">PASSENGER SPACE</p>
+                <h1>My profile</h1>
+                <p>Your RideGo account information.</p>
+            </section>
+
+            <section class="card profile-card">
+                <img id="profilePicture" class="profile-preview" alt="Your profile picture">
+                <div>
+                    <h2 id="profileNameCard"></h2>
+                    <p id="profilePhone" class="muted"></p>
+                    <p class="role-label">Passenger account</p>
+                </div>
+            </section>
+
+            <a class="button-link" href="passenger.html">Back to passenger dashboard</a>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if (requireRole('passenger')) {
+            var passenger = getCurrentUser();
+            showProfile(passenger);
+            document.getElementById('profileNameCard').innerText = passenger.name;
+        }
+    </script>
+</body>
+</html>

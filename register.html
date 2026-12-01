@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RideGo - Create account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html">RideGo</a>
+            <nav id="mainNav" aria-label="Main navigation"></nav>
+            <div id="accountInfo" class="account-info"></div>
+        </header>
+
+        <main class="form-layout">
+            <section class="card">
+                <p class="eyebrow">JOIN RIDEGO</p>
+                <h1>Create your account</h1>
+                <p class="muted">Passenger accounts are ready right away. Rider accounts need admin approval.</p>
+
+                <label for="role">Account type</label>
+                <select id="role" onchange="showRiderFields()">
+                    <option value="passenger">Passenger</option>
+                    <option value="rider">Rider</option>
+                </select>
+
+                <label for="name">Full name</label>
+                <input id="name" type="text" autocomplete="name" placeholder="Your full name">
+
+                <label for="phone">Phone number (11 digits)</label>
+                <input id="phone" type="tel" maxlength="11" autocomplete="tel" placeholder="03XXXXXXXXX">
+
+                <label for="password">Password (at least 6 characters)</label>
+                <input id="password" type="password" autocomplete="new-password">
+
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password" autocomplete="new-password">
+
+                <label for="profilePhoto">Profile picture (optional)</label>
+                <input id="profilePhoto" type="file" accept="image/*" onchange="previewPicture()">
+                <img id="picturePreview" class="profile-preview" alt="Profile picture preview">
+
+                <div id="riderFields" class="rider-fields" style="display:none">
+                    <h2>Rider and vehicle details</h2>
+
+                    <label for="cnic">CNIC number (13 digits)</label>
+                    <input id="cnic" type="text" maxlength="13" placeholder="Enter CNIC without dashes">
+
+                    <label for="vehicle">Vehicle number</label>
+                    <input id="vehicle" type="text" placeholder="Vehicle registration number">
+
+                    <h3>Required document uploads</h3>
+                    <label for="cnicFront">CNIC front picture</label>
+                    <input id="cnicFront" type="file" accept="image/*">
+
+                    <label for="cnicBack">CNIC back picture</label>
+                    <input id="cnicBack" type="file" accept="image/*">
+
+                    <label for="licence">Driving licence file</label>
+                    <input id="licence" type="file" accept="image/*,.pdf">
+
+                    <label for="registrationFront">Vehicle registration card - front</label>
+                    <input id="registrationFront" type="file" accept="image/*,.pdf">
+
+                    <label for="registrationBack">Vehicle registration card - back</label>
+                    <input id="registrationBack" type="file" accept="image/*,.pdf">
+
+                    <label for="vehiclePicture">Vehicle picture</label>
+                    <input id="vehiclePicture" type="file" accept="image/*">
+
+                </div>
+
+                <button class="primary-button" type="button" onclick="registerAccount()">Create account</button>
+                <p id="result" class="result-message"></p>
+                <p class="form-footer">Already registered? <a href="index.html">Log in</a></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        updateNavbar();
+
+        function showRiderFields() {
+            var role = document.getElementById('role').value;
+            var riderFields = document.getElementById('riderFields');
+
+            if (role == 'rider') {
+                riderFields.style.display = 'block';
+            } else {
+                riderFields.style.display = 'none';
+            }
+        }
+
+        function previewPicture() {
+            var pictureFile = document.getElementById('profilePhoto').files[0];
+            var picturePreview = document.getElementById('picturePreview');
+
+            if (pictureFile == undefined) {
+                picturePreview.removeAttribute('src');
+                return;
+            }
+
+            var reader = new FileReader();
+
+            reader.onload = function () {
+                picturePreview.src = reader.result;
+            };
+
+            reader.readAsDataURL(pictureFile);
+        }
+
+        function registerAccount() {
+            var role = document.getElementById('role').value;
+            var name = document.getElementById('name').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            var profileFile = document.getElementById('profilePhoto').files[0];
+            var profilePhoto = '';
+
+            if (name == '') {
+                showMessage('Enter your name.');
+                return;
+            } else if (phone.length != 11 || isNaN(phone)) {
+                showMessage('Enter an 11 digit phone number.');
+                return;
+            } else if (password.length < 6) {
+                showMessage('Password must have at least 6 characters.');
+                return;
+            } else if (password != confirmPassword) {
+                showMessage('The passwords do not match.');
+                return;
+            }
+
+            if (role == 'rider') {
+                var cnic = document.getElementById('cnic').value;
+                var vehicle = document.getElementById('vehicle').value.trim();
+                var requiredFiles = [
+                    'cnicFront',
+                    'cnicBack',
+                    'licence',
+                    'registrationFront',
+                    'registrationBack',
+                    'vehiclePicture'
+                ];
+
+                if (cnic.length != 13 || isNaN(cnic)) {
+                    showMessage('Enter a 13 digit CNIC number.');
+                    return;
+                } else if (vehicle == '') {
+                    showMessage('Enter your vehicle number.');
+                    return;
+                }
+
+                for (var i = 0; i < requiredFiles.length; i++) {
+                    var documentFile = document.getElementById(requiredFiles[i]).files[0];
+
+                    if (documentFile == undefined) {
+                        showMessage('Please choose every required rider document.');
+                        return;
+                    }
+                }
+            }
+
+            if (profileFile != undefined) {
+                var reader = new FileReader();
+
+                reader.onload = function () {
+                    profilePhoto = reader.result;
+                    saveNewAccount(role, name, phone, password, profilePhoto);
+                };
+
+                reader.onerror = function () {
+                    showMessage('The profile picture could not be read. Please choose it again.');
+                };
+
+                reader.readAsDataURL(profileFile);
+            } else {
+                saveNewAccount(role, name, phone, password, profilePhoto);
+            }
+        }
+
+        function saveNewAccount(role, name, phone, password, profilePhoto) {
+            var users = getUsers();
+
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].phone == phone) {
+                    showMessage('This phone number is already registered.');
+                    return;
+                }
+            }
+
+            var newUser = {
+                name: name,
+                phone: phone,
+                password: password,
+                role: role,
+                status: 'active',
+                profilePhoto: profilePhoto,
+                cnic: '',
+                vehicle: '',
+                documents: []
+            };
+
+            if (role == 'rider') {
+                newUser.status = 'pending';
+                newUser.cnic = document.getElementById('cnic').value;
+                newUser.vehicle = document.getElementById('vehicle').value.trim();
+
+                var documentIds = [
+                    'cnicFront',
+                    'cnicBack',
+                    'licence',
+                    'registrationFront',
+                    'registrationBack',
+                    'vehiclePicture'
+                ];
+
+                for (var i = 0; i < documentIds.length; i++) {
+                    var selectedFile = document.getElementById(documentIds[i]).files[0];
+                    newUser.documents.push(selectedFile.name);
+                }
+            }
+
+            users.push(newUser);
+
+            if (saveUsers(users)) {
+                if (role == 'rider') {
+                    document.getElementById('result').innerText = 'Account created. Your rider account is waiting for admin approval.';
+                } else {
+                    document.getElementById('result').innerText = 'Account created. You can now log in.';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
